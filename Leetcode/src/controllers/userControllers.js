@@ -164,9 +164,6 @@ const checkAuth = async(req,res)=>{
 
 const getAllUser = async(req,res)=>{
     try {
-        if(req.result.role!=='admin'){
-             throw new Error("Invalid Token");
-        }
        const response =  await User.find({});
        res.status(200).send(response)
     } catch (error) {

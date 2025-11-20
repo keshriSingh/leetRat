@@ -10,7 +10,7 @@ import { CodeXml, Eye, EyeOff, Lock, Mail, User, ArrowRight, Github, Twitter } f
 const signupSchema = z.object({
   firstName: z.string().min(3, "Name must be at least 3 characters"),
   emailId: z.string().email("Please enter a valid email address"),
-  password: z.string().min(8, "Password must be at least 8 characters"),
+  password: z.string().min(8, "Password must be at least 8 characters and hard"),
 });
 
 function Signup() {
@@ -46,7 +46,7 @@ function Signup() {
     try {
       await dispatch(registerUser(data)).unwrap();
     } catch (err) {
-      setFormError(err.message || 'Registration failed. Please try again.');
+      setFormError('Registration failed. Please try again.'+err);
     }
   };
 
