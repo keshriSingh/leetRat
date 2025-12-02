@@ -7,7 +7,7 @@ export const registerUser = createAsyncThunk('auth/register',async(userData,{rej
         return response.data.user;
     } catch (error) {
         return rejectWithValue({
-    message: error.message,
+    message: error.response.data,
     status: error.response?.status,
     // Other serializable properties
   });

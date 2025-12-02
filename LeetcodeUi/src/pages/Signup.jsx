@@ -46,7 +46,8 @@ function Signup() {
     try {
       await dispatch(registerUser(data)).unwrap();
     } catch (err) {
-      setFormError('Registration failed. Please try again.'+err);
+      console.log(err)
+      setFormError(err.message);
     }
   };
 

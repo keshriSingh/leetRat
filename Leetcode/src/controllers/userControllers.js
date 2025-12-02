@@ -28,7 +28,8 @@ const register = async (req,res)=>{
         })
         
     } catch (error) {
-        res.status(400).send("Error :"+error)
+        console.log(error)
+        res.status(400).send(""+error)
     }
 }
 
